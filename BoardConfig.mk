@@ -1,4 +1,4 @@
-LOCAL_PATH := $(call my-dir)
+DEVICE_PATH := device/infinix/X665E
 
 TARGET_ARCH := arm64
 TARGET_ARCH_VARIANT := armv8-a
@@ -15,7 +15,7 @@ TARGET_2ND_CPU_VARIANT := cortex-a53
 
 TARGET_BOOTLOADER_BOARD_NAME := mt6765
 TARGET_NO_BOOTLOADER := true
-TARGET_USES_UEFI := true
+TARGET_USES_UEFI := false
 
 TARGET_BOARD_PLATFORM := mt6765
 TARGET_BOARD_PLATFORM_GPU := powervr-ge8320
@@ -23,10 +23,10 @@ TARGET_BOARD_PLATFORM_GPU := powervr-ge8320
 BOARD_KERNEL_CMDLINE := bootopt=64S3,32N2,64N2 buildvariant=user androidboot.selinux=permissive
 BOARD_KERNEL_BASE := 0x40078000
 BOARD_KERNEL_PAGESIZE := 2048
-BOARD_KERNEL_OFFSET := 0x00008000
+# BOARD_KERNEL_OFFSET not set — matches reference tree (default 0x00008000 for arm64)
 
 BOARD_BOOT_HEADER_VERSION := 2
-BOARD_KERNEL_IMAGE_NAME := kernel
+BOARD_KERNEL_IMAGE_NAME := Image.gz
 
 TARGET_PREBUILT_KERNEL := $(DEVICE_PATH)/prebuilt/kernel
 TARGET_PREBUILT_DTB := $(DEVICE_PATH)/prebuilt/dtb.img
@@ -72,7 +72,8 @@ TW_SCREEN_BLANK_ON_BOOT := true
 TW_USE_TOOLBOX := true
 TW_INCLUDE_ADBD := true
 TW_DEVICE_VERSION := 1
-TW_EXCLUDE_DEFAULT_USB_INIT := false
+TW_EXCLUDE_DEFAULT_USB_INIT := true
+TW_TARGET_USES_MTK_TOUCH := true
 
 # Reduce ramdisk size: better compression, strip unnecessary bloat
 BOARD_RAMDISK_USE_LZ4 := true
