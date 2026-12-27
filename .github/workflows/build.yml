@@ -9,7 +9,7 @@ jobs:
   build:
     runs-on: ubuntu-22.04
     permissions:
-      contents: write
+      contents: read
     steps:
       - name: Checkout device tree
         uses: actions/checkout@v4
@@ -160,6 +160,11 @@ jobs:
         run: |
           cd ~/twrp/out/target/product/X665E
           # Pad/truncate to exactly 32MB
+          size=$(stat -c%s boot.img)
+          if [ "$size" -gt 33554432 ]; then
+            echo "boot.img is ${size} bytes, larger than the 32 MiB boot partition; refusing to truncate."
+            exit 1
+          fi
           truncate -s 33554432 boot.img
           ls -l boot.img
           cp boot.img twrp_X665E.img
