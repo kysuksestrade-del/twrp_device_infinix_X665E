@@ -90,7 +90,7 @@ jobs:
         run: |
           cd ~/twrp
           df -h
-          # Retry loop for network flakiness
+          rm -rf bootable/recovery
           for i in 1 2 3; do
             if repo sync -j$(nproc --all) --force-sync -c --no-tags --no-clone-bundle; then
               echo "Repo sync succeeded"
